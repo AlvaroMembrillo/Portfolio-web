@@ -94,7 +94,7 @@
       'skills.pm': 'Project management',
       'contact.eyebrow': '05. Contact',
       'contact.title': 'Let\'s talk',
-      'contact.desc': 'Do you have a backend project with Java/Spring Boot or are you looking for a full stack developer? Drop me a line, I\'d be happy to talk.',
+      'contact.desc': 'Do you have a backend project with Java/Spring Boot or are you looking for a full stack developer? You can reach me on LinkedIn.',
       'footer.rights': 'Álvaro Membrillo. All rights reserved.',
       'footer.top': 'Back to top ↑'
     }
