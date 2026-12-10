@@ -7,6 +7,12 @@
   const progressBar = document.getElementById('progressBar');
   const yearEl = document.getElementById('year');
 
+  // Storage can be blocked (e.g. strict private modes): fall back to not remembering preferences
+  const storage = {
+    get: (key) => { try { return localStorage.getItem(key); } catch { return null; } },
+    set: (key, value) => { try { localStorage.setItem(key, value); } catch {} }
+  };
+
   // Year
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -15,7 +21,7 @@
   const currentTheme = () => root.getAttribute('data-theme') || (prefersDark.matches ? 'dark' : 'light');
   const syncThemeSwitch = () => themeToggle?.setAttribute('aria-checked', String(currentTheme() === 'dark'));
 
-  const savedTheme = localStorage.getItem('theme');
+  const savedTheme = storage.get('theme');
   if (savedTheme) root.setAttribute('data-theme', savedTheme);
   syncThemeSwitch();
   prefersDark.addEventListener('change', syncThemeSwitch);
@@ -23,7 +29,7 @@
   themeToggle?.addEventListener('click', () => {
     const next = currentTheme() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
+    storage.set('theme', next);
     syncThemeSwitch();
   });
 
@@ -128,8 +134,8 @@
     });
   };
 
-  const savedLang = localStorage.getItem('lang');
-  const initialLang = savedLang
+  const savedLang = storage.get('lang');
+  const initialLang = (savedLang in translations && savedLang)
     || (navigator.language?.toLowerCase().startsWith('es') ? 'es' : 'en');
   if (initialLang !== 'es') applyLang(initialLang);
   // Enable switch animations only after the initial theme/language are set, so they don't animate on load
@@ -141,7 +147,7 @@
   langToggle?.addEventListener('click', () => {
     if (switching) return;
     const next = root.getAttribute('lang') === 'en' ? 'es' : 'en';
-    localStorage.setItem('lang', next);
+    storage.set('lang', next);
 
     if (reduceMotion.matches) {
       applyLang(next);
